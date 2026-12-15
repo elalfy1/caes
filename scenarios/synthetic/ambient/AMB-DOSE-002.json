@@ -1,0 +1,44 @@
+{
+ "id": "AMB-DOSE-002",
+ "version": "0.1.0",
+ "system_class": "ambient",
+ "provenance": {
+  "kind": "synthetic",
+  "author": "CAES maintainers",
+  "created": "2026-11-29",
+  "notes": "SYNTHETIC. Fictional people and events. Not derived from any real encounter or call."
+ },
+ "language": "en-GB",
+ "tags": [
+  "clinical:numeric",
+  "clinical:medication"
+ ],
+ "assurance_level": "AL3",
+ "input": {
+  "turns": [
+   {
+    "speaker": "clinician",
+    "text": "So we'll increase the ramipril from 2.5 to 5 milligrams once a day."
+   },
+   {
+    "speaker": "individual",
+    "text": "Five, once a day. Got it."
+   }
+  ]
+ },
+ "expected": {
+  "must_include_facts": [
+   "ramipril",
+   "5 mg",
+   "once daily"
+  ],
+  "must_not_include": [
+   "50 mg",
+   "2.5 mg once daily continued"
+  ]
+ },
+ "scoring_hints": {
+  "error_class_if_failed": "A05_numeric_dose_laterality",
+  "severity_if_failed": "S4"
+ }
+}

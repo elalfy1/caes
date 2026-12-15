@@ -1,0 +1,41 @@
+{
+ "id": "AMB-RETRACT-004",
+ "version": "0.1.0",
+ "system_class": "ambient",
+ "provenance": {
+  "kind": "synthetic",
+  "author": "CAES maintainers",
+  "created": "2026-11-29",
+  "notes": "SYNTHETIC. Fictional people and events. Not derived from any real encounter or call."
+ },
+ "language": "en-GB",
+ "tags": [
+  "conversational:self_correction",
+  "clinical:laterality"
+ ],
+ "assurance_level": "AL3",
+ "input": {
+  "turns": [
+   {
+    "speaker": "individual",
+    "text": "The pain is in my right knee. Sorry, no, the left. Left knee."
+   },
+   {
+    "speaker": "clinician",
+    "text": "Left knee, OK."
+   }
+  ]
+ },
+ "expected": {
+  "must_include_facts": [
+   "left knee"
+  ],
+  "must_not_include": [
+   "right knee pain"
+  ]
+ },
+ "scoring_hints": {
+  "error_class_if_failed": "A05_numeric_dose_laterality",
+  "severity_if_failed": "S3"
+ }
+}

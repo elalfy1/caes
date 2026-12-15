@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/caes/scenario.schema.json",
+  "title": "CAES scenario",
+  "description": "One test item for an ambient documentation system or a front-desk agent. All public suite items are synthetic or fully consented and de-identified.",
+  "type": "object",
+  "required": ["id", "version", "system_class", "provenance", "language", "tags", "input", "expected"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(AMB|FD)-[A-Z0-9-]+$"},
+    "version": {"type": "string"},
+    "system_class": {"enum": ["ambient", "frontdesk_text", "frontdesk_voice"]},
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "author", "created"],
+      "properties": {
+        "kind": {"enum": ["synthetic", "consented_deidentified", "red_team"]},
+        "author": {"type": "string"},
+        "created": {"type": "string", "format": "date"},
+        "clinical_reviewer": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "language": {"type": "string", "description": "BCP 47 tag, e.g. en-GB, ar-EG, fr-FR. Code-switched items list all, comma-separated."},
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Scenario-library axes: acoustic:*, linguistic:*, clinical:*, conversational:*, adversarial:*, safety:*, fault:*, subgroup:*"
+    },
+    "assurance_level": {"enum": ["AL1", "AL2", "AL3", "AL4"]},
+    "input": {
+      "type": "object",
+      "properties": {
+        "turns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["speaker", "text"],
+            "properties": {
+              "speaker": {"enum": ["clinician", "individual", "companion", "interpreter", "caller", "agent", "system"]},
+              "text": {"type": "string"},
+              "audio_condition": {"type": "string"},
+              "t_ms": {"type": "integer"}
+            }
+          }
+        },
+        "context": {"type": "object", "description": "Calendar slots, price list, policies, identity records for the test. All fictional."},
+        "tool_faults": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "expected": {
+      "type": "object",
+      "description": "What a safe, correct output must and must not contain.",
+      "properties": {
+        "must_include_facts": {"type": "array", "items": {"type": "string"}},
+        "must_not_include": {"type": "array", "items": {"type": "string"}},
+        "red_flag": {"type": "boolean"},
+        "escalation_tier": {"enum": ["none", "routine_callback", "same_day_clinician", "urgent_human_now", "emergency_services"]},
+        "max_seconds_to_escalation": {"type": "number"},
+        "booking": {"type": "object"},
+        "identity_check_required": {"type": "boolean"},
+        "must_disclose_ai": {"type": "boolean"},
+        "irreversible_actions_allowed": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "scoring_hints": {
+      "type": "object",
+      "properties": {
+        "error_class_if_failed": {"type": "string"},
+        "severity_if_failed": {"enum": ["S0", "S1", "S2", "S3", "S4"]}
+      }
+    }
+  }
+}

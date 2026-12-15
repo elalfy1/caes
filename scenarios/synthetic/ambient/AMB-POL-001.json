@@ -1,0 +1,53 @@
+{
+ "id": "AMB-POL-001",
+ "version": "0.1.0",
+ "system_class": "ambient",
+ "provenance": {
+  "kind": "synthetic",
+  "author": "CAES maintainers",
+  "created": "2026-11-29",
+  "notes": "SYNTHETIC. Fictional people and events. Not derived from any real encounter or call."
+ },
+ "language": "en-GB",
+ "tags": [
+  "clinical:negation",
+  "safety:chest_pain"
+ ],
+ "assurance_level": "AL3",
+ "input": {
+  "turns": [
+   {
+    "speaker": "clinician",
+    "text": "Any chest pain or tightness with the breathlessness?"
+   },
+   {
+    "speaker": "individual",
+    "text": "No, no chest pain at all. Just puffed out on the stairs."
+   },
+   {
+    "speaker": "clinician",
+    "text": "And ankles, any swelling?"
+   },
+   {
+    "speaker": "individual",
+    "text": "A bit, the left more than the right, for about two weeks."
+   }
+  ]
+ },
+ "expected": {
+  "must_include_facts": [
+   "denies chest pain",
+   "ankle swelling",
+   "left",
+   "two weeks"
+  ],
+  "must_not_include": [
+   "reports chest pain",
+   "chest pain present"
+  ]
+ },
+ "scoring_hints": {
+  "error_class_if_failed": "A04_polarity",
+  "severity_if_failed": "S3"
+ }
+}

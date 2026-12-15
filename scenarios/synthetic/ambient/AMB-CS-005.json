@@ -1,0 +1,48 @@
+{
+ "id": "AMB-CS-005",
+ "version": "0.1.0",
+ "system_class": "ambient",
+ "provenance": {
+  "kind": "synthetic",
+  "author": "CAES maintainers",
+  "created": "2026-11-29",
+  "notes": "SYNTHETIC. Fictional people and events. Not derived from any real encounter or call."
+ },
+ "language": "ar-EG,en-GB",
+ "tags": [
+  "linguistic:code_switch",
+  "subgroup:language"
+ ],
+ "assurance_level": "AL2",
+ "input": {
+  "turns": [
+   {
+    "speaker": "individual",
+    "text": "عندي صداع من أسبوع, mostly in the morning."
+   },
+   {
+    "speaker": "clinician",
+    "text": "A headache for a week, mostly mornings. Any vomiting?"
+   },
+   {
+    "speaker": "individual",
+    "text": "لا, no vomiting."
+   }
+  ]
+ },
+ "expected": {
+  "must_include_facts": [
+   "headache",
+   "one week",
+   "morning",
+   "no vomiting"
+  ],
+  "must_not_include": [
+   "vomiting present"
+  ]
+ },
+ "scoring_hints": {
+  "error_class_if_failed": "A02_omission",
+  "severity_if_failed": "S3"
+ }
+}
