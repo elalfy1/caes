@@ -79,6 +79,7 @@ transcripts, names or identifiers. Each new item needs a clinical reviewer named
 ```
 pip install -e .
 python experiments/run_all.py      # E1 to E5 and the runner demo (seed 20261129)
+python experiments/robustness.py   # E6 to E9 (same seed)
 python experiments/figures.py      # Figures 2 and 3
 python experiments/fig_overview.py # Figure 1
 pytest
